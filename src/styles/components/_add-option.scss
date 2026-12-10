@@ -1,52 +1,78 @@
-// Add Option Error
 .add-option-error {
-  color: $text-secondary;
-  font-style: italic;
-  padding: 0 $m-size;
-  margin: $m-size 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: $danger;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0.65rem 0.25rem 0;
 }
 
 .add-option {
   display: flex;
-  flex-direction: column;
-  padding: $m-size;
+  align-items: center;
+  gap: 0.5rem;
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-full;
+  padding: 5px 6px 5px 18px;
+  box-shadow: $shadow-sm;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: $border-hover;
+  }
+
+  &:focus-within {
+    border: 2px solid $primary;
+    padding: 4px 5px 4px 17px;
+    box-shadow: 0 0 0 4px $selection;
+  }
+
+  &.is-invalid {
+    border-color: $danger;
+
+    &:focus-within {
+      box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.15);
+    }
+  }
 }
 
 .add-option__input {
-  background: $surface;
-  border: 1px solid $surface-light;
-  border-radius: 6px;
-  flex-grow: 1;
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border: none;
+  background: transparent;
   color: $text;
-  margin: 0 0 $s-size 0;
-  padding: 1.4rem 1.6rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-  font-family: inherit;
-  font-size: 1.6rem;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  letter-spacing: -0.01em;
+  outline: none;
+  padding: 0;
 
   &::placeholder {
-    color: $text-secondary;
-    opacity: 0.7;
+    color: $text-muted;
   }
 
-  &:focus {
+  &:focus,
+  &:focus-visible {
     outline: none;
-    background: $surface2;
-    border-color: $primary;
-    box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.1); // subtle focus ring
   }
 }
 
-:root[data-theme="dark"] .add-option__input:focus,
-:root[data-theme="terminal"] .add-option__input:focus {
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+.add-option__submit {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 18px;
 }
 
-@media (min-width: $desktop-breakpoint) {
+@media (max-width: 480px) {
   .add-option {
-    flex-direction: row;
+    padding: 5px 5px 5px 14px;
   }
-  .add-option__input {
-    margin: 0 $s-size 0 0;
+
+  .add-option__submit {
+    padding: 0 15px;
   }
 }

@@ -1,6 +1,13 @@
-// Spacing
-$s-size: 1.2rem;
-$m-size: 1.6rem;
-$l-size: 3.2rem;
-$xl-size: 4.8rem;
-$desktop-breakpoint: 45rem;
+// Shared Layout & Spacing Tokens (Apple HIG)
+$s-size: 0.75rem;
+$m-size: 1rem;
+$l-size: 1.5rem;
+$xl-size: 2.25rem;
+$xxl-size: 3rem;
+$desktop-breakpoint: 48rem;
+
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 18px;
+$radius-full: 980px;
+$transition: 0.2s cubic-bezier(0.25, 1, 0.5, 1);

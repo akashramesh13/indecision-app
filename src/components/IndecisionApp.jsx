@@ -1,5 +1,4 @@
 import React from "react";
-
 import AddOption from "./AddOption";
 import Header from "./Header";
 import Action from "./Action";
@@ -24,15 +23,20 @@ export default class IndecisionApp extends React.Component {
 
   handleDeleteOption = (option) => {
     this.setState((prevState) => ({
-      options: prevState.options.filter(
-        (currentOption) => currentOption !== option
-      ),
+      options: prevState.options.filter((currentOption) => currentOption !== option),
     }));
   };
 
   handlePick = () => {
-    const randomNum = Math.floor(Math.random() * this.state.options.length);
-    const val = this.state.options[randomNum];
+    const { options, selectedOption } = this.state;
+    if (options.length === 0) return;
+
+    let candidates = options;
+    if (options.length > 1 && selectedOption) {
+      candidates = options.filter((opt) => opt !== selectedOption);
+    }
+    const randomNum = Math.floor(Math.random() * candidates.length);
+    const val = candidates[randomNum];
     this.setState(() => ({
       selectedOption: val,
     }));
@@ -40,9 +44,9 @@ export default class IndecisionApp extends React.Component {
 
   handleAddOption = (option) => {
     if (!option) {
-      return "Enter valid value to add to option";
+      return "Enter an option to add.";
     } else if (this.state.options.indexOf(option) > -1) {
-      return "This option already exists";
+      return "This option already exists.";
     }
     this.setState((prevState) => ({
       options: prevState.options.concat([option]),
@@ -53,7 +57,7 @@ export default class IndecisionApp extends React.Component {
     try {
       const json = localStorage.getItem("options");
       const options = JSON.parse(json);
-      if (options) {
+      if (Array.isArray(options)) {
         this.setState(() => ({ options }));
       }
     } catch (error) {
@@ -62,40 +66,44 @@ export default class IndecisionApp extends React.Component {
   }
 
   componentDidUpdate(prevProps, prevState) {
-    if (prevState.options.length != this.state.options.length) {
-      const json = JSON.stringify(this.state.options);
-      localStorage.setItem("options", json);
+    if (prevState.options.length !== this.state.options.length) {
+      localStorage.setItem("options", JSON.stringify(this.state.options));
     }
   }
 
-  componentWillUnmount() {
-    console.log("Component will unmount");
-  }
-
   render() {
-    const subtitle = "Put your life in the hands of a computer";
     return (
-      <div>
-        <Header subtitle={subtitle} />
-        <div className="container">
-          <Action
-            hasOptions={this.state.options.length > 0}
-            handlePick={this.handlePick}
-          />
-          <div className="widget">
+      <>
+        <Header title="Indecision" />
+        <main className="container">
+          <header className="hero-header">
+            <h1 className="hero-header__title">Indecision</h1>
+            <p className="hero-header__subtitle">
+              Put your life in the hands of a computer.
+            </p>
+          </header>
+          <section className="workspace" aria-label="Options">
+            <AddOption handleAddOption={this.handleAddOption} />
             <Options
               options={this.state.options}
               handleDeleteOptions={this.handleDeleteOptions}
               handleDeleteOption={this.handleDeleteOption}
             />
-            <AddOption handleAddOption={this.handleAddOption} />
-          </div>
-        </div>
+            <div className="action-bar">
+              <Action
+                hasOptions={this.state.options.length > 0}
+                handlePick={this.handlePick}
+              />
+            </div>
+          </section>
+        </main>
         <OptionModal
           handleClearSelectedOption={this.handleClearSelectedOption}
+          handlePickAgain={this.handlePick}
+          canPickAgain={this.state.options.length > 1}
           selectedOption={this.state.selectedOption}
         />
-      </div>
+      </>
     );
   }
 }

@@ -1,29 +1,44 @@
 import React from "react";
 import Option from "./Option";
 
-const Options = (props) => (
-  <div>
-    <div className="widget-header">
-      <h3 className="widget-header__title">Your Options</h3>
-      <button
-        className="button button--link"
-        onClick={props.handleDeleteOptions}
-      >
-        Remove All
-      </button>
+const Options = ({ options, handleDeleteOptions, handleDeleteOption }) => {
+  const count = options.length;
+  const countLabel = `${count} ${count === 1 ? "option" : "options"}`;
+
+  return (
+    <div className="widget">
+      <div className="widget-header">
+        <h2 className="widget-header__title">{countLabel}</h2>
+        {count > 0 && (
+          <button
+            type="button"
+            className="button--link button--danger-link"
+            onClick={handleDeleteOptions}
+          >
+            Clear all
+          </button>
+        )}
+      </div>
+
+      {count === 0 ? (
+        <div className="widget__empty">
+          <p className="widget__empty-title">No options yet</p>
+          <p className="widget__empty-hint">Add a few choices above to get started.</p>
+        </div>
+      ) : (
+        <ul className="widget__list">
+          {options.map((option, index) => (
+            <Option
+              key={option}
+              optionText={option}
+              count={index + 1}
+              handleDeleteOption={handleDeleteOption}
+            />
+          ))}
+        </ul>
+      )}
     </div>
-    {props.options.length === 0 && (
-      <p className="widget__message">Please add an option to get started!</p>
-    )}
-    {props.options.map((option, index) => (
-      <Option
-        key={option}
-        optionText={option}
-        count={index + 1}
-        handleDeleteOption={props.handleDeleteOption}
-      />
-    ))}
-  </div>
-);
+  );
+};
 
 export default Options;

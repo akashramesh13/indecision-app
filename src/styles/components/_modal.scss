@@ -1,41 +1,78 @@
-.ReactModalPortal > div {
-  opacity: 0;
-}
-
-.ReactModalPortal .ReactModal__Overlay {
-  align-items: center;
-  display: flex;
-  justify-content: center;
-  transition: opacity 200ms ease-in-out;
-}
-
-.ReactModalPortal .ReactModal__Overlay--after-open {
-  opacity: 1;
-}
-
-.ReactModalPortal .ReactModal__Overlay--before-close {
-  opacity: 0;
-}
-
-.modal {
-  background: $surface;
+/* Native Apple Sheet Dialog */
+dialog.apple-dialog {
+  margin: auto;
+  padding: 2rem 1.75rem;
+  width: min(400px, calc(100% - 2rem));
+  background: $bg-card;
   color: $text;
-  max-width: 30rem;
-  outline: none;
-  padding: $l-size;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow;
   text-align: center;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  border: 1px solid $surface-light;
 }
 
-.modal__title {
-  margin: 0 0 $m-size 0;
+dialog.apple-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.apple-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: appleDialogIn 0.2s var(--spring-easing);
+}
+
+dialog.apple-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes appleDialogIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal__eyebrow {
+  font-family: var(--apple-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $primary;
+  margin: 0 0 0.65rem;
 }
 
 .modal__body {
-  font-size: 2rem;
-  font-weight: 300;
-  margin: 0 0 $l-size 0;
-  word-break: break-all;
+  font-family: var(--apple-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: $text;
+  margin: 0 0 1.75rem;
+  word-break: break-word;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 0.65rem;
+  width: 100%;
+
+  button {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  @media (max-width: 420px) {
+    flex-direction: column-reverse;
+  }
 }

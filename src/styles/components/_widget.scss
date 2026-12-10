@@ -1,39 +1,50 @@
 .widget {
-  background: $surface;
-  margin-bottom: $xl-size;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: $shadow-sm;
   overflow: hidden;
-  border: 1px solid $surface-light;
 }
 
-:root[data-theme="terminal"] .widget {
-  box-shadow: none;
-  border-style: dashed;
-}
-
-.widget__message {
-    color: $text-secondary;
-    margin: 0;
-    padding: $m-size $l-size;
-    text-align: center;
-    border-bottom: 1px solid $border;
-    font-size: 1.8rem;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-// Widget Header
 .widget-header {
-  background: $surface2;
-  color: $text;
-  padding: $m-size;
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  background: $surface;
+  border-bottom: 1px solid $border;
 }
 
 .widget-header__title {
   margin: 0;
+  font-family: var(--apple-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $text-secondary;
+}
+
+.widget__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.widget__empty {
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.widget__empty-title {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: $text;
+}
+
+.widget__empty-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: $text-muted;
 }

@@ -1,20 +1,24 @@
 import React from "react";
-import { FiTrash2 } from "react-icons/fi";
+import { FiX } from "react-icons/fi";
 
-const Option = (props) => (
-  <div className="option">
-    <p className="option__text">
-      {props.count}. {props.optionText}
-    </p>
+const Option = ({ optionText, count, handleDeleteOption }) => (
+  <li className="option">
+    <div className="option__main">
+      <span className="option__index" aria-hidden="true">
+        {String(count).padStart(2, "0")}
+      </span>
+      <p className="option__text">{optionText}</p>
+    </div>
     <button
-      className="button button--link button--icon"
-      onClick={(e) => {
-        props.handleDeleteOption(props.optionText);
-      }}
-      aria-label="Remove option"
+      type="button"
+      className="button--link button--icon"
+      onClick={() => handleDeleteOption(optionText)}
+      aria-label={`Remove ${optionText}`}
+      title="Remove option"
     >
-      <FiTrash2 />
+      <FiX aria-hidden="true" />
     </button>
-  </div>
+  </li>
 );
+
 export default Option;

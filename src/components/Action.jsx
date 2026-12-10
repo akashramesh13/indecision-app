@@ -1,15 +1,16 @@
 import React from "react";
+import { FiShuffle } from "react-icons/fi";
 
-const Action = (props) => (
-  <div>
-    <button
-      className="big-button"
-      disabled={!props.hasOptions}
-      onClick={props.handlePick}
-    >
-      What should I do?
-    </button>
-  </div>
+const Action = ({ hasOptions, handlePick }) => (
+  <button
+    type="button"
+    className="big-button"
+    disabled={!hasOptions}
+    onClick={handlePick}
+  >
+    <FiShuffle aria-hidden="true" />
+    <span>What should I do?</span>
+  </button>
 );
 
 export default Action;

@@ -1,55 +1,45 @@
 import React from "react";
 import { useTheme } from "../context/ThemeContext";
-import { FiSun, FiMoon, FiMonitor, FiTerminal } from "react-icons/fi";
+import { FiSun, FiMoon, FiMonitor } from "react-icons/fi";
 
-const Header = ({ title = "Indecision", subtitle }) => {
+const Header = ({ title = "Indecision" }) => {
   const { themeMode, setThemeMode } = useTheme();
 
   const handleThemeToggle = () => {
-    switch (themeMode) {
-      case "system":
-        setThemeMode("light");
-        break;
-      case "light":
-        setThemeMode("dark");
-        break;
-      case "dark":
-        setThemeMode("terminal");
-        break;
-      case "terminal":
-        setThemeMode("system");
-        break;
-      default:
-        setThemeMode("system");
-    }
+    const order = ["system", "light", "dark"];
+    const nextIndex = (order.indexOf(themeMode) + 1) % order.length;
+    setThemeMode(order[nextIndex]);
   };
 
-  const ThemeIcon = () => {
-    switch (themeMode) {
-      case "light":
-        return <FiSun />;
-      case "dark":
-        return <FiMoon />;
-      case "terminal":
-        return <FiTerminal />;
-      default:
-        return <FiMonitor />;
-    }
+  const labelMap = {
+    system: "Theme: System (switch to Light)",
+    light: "Theme: Light (switch to Dark)",
+    dark: "Theme: Dark (switch to System)",
+  };
+
+  const renderIcon = () => {
+    if (themeMode === "light") return <FiSun />;
+    if (themeMode === "dark") return <FiMoon />;
+    return <FiMonitor />;
   };
 
   return (
-    <nav className="navbar">
+    <header className="navbar">
       <div className="navbar__left">
-        <div className="navbar__brand">
-          {title}
-        </div>
+        <div className="navbar__brand">{title}</div>
       </div>
       <div className="navbar__right">
-        <button className="theme-toggle" onClick={handleThemeToggle} aria-label="Toggle Theme">
-          <ThemeIcon />
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={handleThemeToggle}
+          title={labelMap[themeMode] || "Toggle Theme"}
+          aria-label={labelMap[themeMode] || "Toggle Theme"}
+        >
+          {renderIcon()}
         </button>
       </div>
-    </nav>
+    </header>
   );
 };
 
