@@ -3,63 +3,63 @@
   --spring-easing: cubic-bezier(0.16, 1, 0.3, 1);
   --smooth-easing: cubic-bezier(0.25, 1, 0.5, 1);
 
-  /* Non-Apple platforms use Inter directly so Chrome/Android never falls back to Roboto */
-  --apple-display: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --apple-text: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --apple-font: var(--apple-text);
-  --apple-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
 
   /* Default Light Fallback Tokens before JS hydration */
-  --color-background: #FFFFFF;
-  --color-bg-card: #FFFFFF;
-  --color-surface: #F5F5F7;
-  --color-surface2: #E8E8ED;
-  --color-surface-light: #D2D2D7;
-  --color-header-bg: rgba(255, 255, 255, 0.8);
-  --color-text: #1D1D1F;
-  --color-text-secondary: #6E6E73;
-  --color-text-muted: #86868B;
-  --color-primary: #0071E3;
-  --color-primary-dark: #0077ED;
-  --color-primary-text: #FFFFFF;
-  --color-danger: #FF3B30;
-  --color-danger-hover: #D70015;
-  --color-border: #D2D2D7;
-  --color-border-hover: #86868B;
-  --color-hover-overlay: rgba(0, 0, 0, 0.04);
-  --color-selection: rgba(0, 113, 227, 0.16);
-  --color-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
-  --color-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --bg-canvas: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-surface: #F5F5F7;
+  --bg-surface-hover: #E8E8ED;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-muted: #86868B;
+  --accent: #0071E3;
+  --accent-hover: #0077ED;
+  --accent-subtle: rgba(0, 113, 227, 0.12);
+  --fill-contrast: #1D1D1F;
+  --text-on-contrast: #FFFFFF;
+  --danger: #FF3B30;
+  --danger-hover: #D70015;
+  --success: #34C759;
+  --border: #E5E7EB;
+  --border-hover: #86868B;
+  --hover-overlay: rgba(0, 0, 0, 0.04);
+  --selection: rgba(0, 113, 227, 0.16);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
 
   @media (prefers-color-scheme: dark) {
-    --color-background: #000000;
-    --color-bg-card: #1C1C1E;
-    --color-surface: #1C1C1E;
-    --color-surface2: #2C2C2E;
-    --color-surface-light: rgba(84, 84, 88, 0.55);
-    --color-header-bg: rgba(22, 22, 23, 0.82);
-    --color-text: #F5F5F7;
-    --color-text-secondary: #AEAEB2;
-    --color-text-muted: #8E8E93;
-    --color-primary: #0A84FF;
-    --color-primary-dark: #409CFF;
-    --color-primary-text: #FFFFFF;
-    --color-danger: #FF453A;
-    --color-danger-hover: #FF6961;
-    --color-border: rgba(84, 84, 88, 0.55);
-    --color-border-hover: #8E8E93;
-    --color-hover-overlay: rgba(255, 255, 255, 0.06);
-    --color-selection: rgba(10, 132, 255, 0.24);
-    --color-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-    --color-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+    --bg-canvas: #000000;
+    --bg-card: #1C1C1E;
+    --bg-surface: #1C1C1E;
+    --bg-surface-hover: #2C2C2E;
+    --header-bg: rgba(22, 22, 23, 0.82);
+    --text-primary: #F5F5F7;
+    --text-secondary: #AEAEB2;
+    --text-muted: #8E8E93;
+    --accent: #0A84FF;
+    --accent-hover: #409CFF;
+    --accent-subtle: rgba(10, 132, 255, 0.20);
+    --fill-contrast: #F5F5F7;
+    --text-on-contrast: #1D1D1F;
+    --danger: #FF453A;
+    --danger-hover: #FF6961;
+    --success: #30D158;
+    --border: rgba(84, 84, 88, 0.55);
+    --border-hover: #8E8E93;
+    --hover-overlay: rgba(255, 255, 255, 0.06);
+    --selection: rgba(10, 132, 255, 0.24);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
   }
 }
 
-/* Genuine Apple SF Pro on iOS, iPadOS, and macOS */
 html.platform-apple {
-  --apple-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif;
-  --apple-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
-  --apple-font: var(--apple-text);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
 }
 
 *,
@@ -76,7 +76,7 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--apple-font);
+  font-family: var(--font-sans);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-size: 17px;
   line-height: 1.5;

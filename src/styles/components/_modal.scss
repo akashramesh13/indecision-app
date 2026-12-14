@@ -42,7 +42,7 @@ dialog.apple-dialog::backdrop {
 }
 
 .modal__eyebrow {
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -52,7 +52,7 @@ dialog.apple-dialog::backdrop {
 }
 
 .modal__body {
-  font-family: var(--apple-display);
+  font-family: var(--font-display);
   font-size: 1.625rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -70,6 +70,38 @@ dialog.apple-dialog::backdrop {
   button {
     flex: 1;
     min-height: 44px;
+  }
+
+  @media (max-width: 420px) {
+    flex-direction: column-reverse;
+  }
+}
+
+.apple-dialog__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: $text;
+  margin: 0 0 0.5rem;
+}
+
+.apple-dialog__message {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: $text-secondary;
+  margin: 0 0 1.6rem;
+}
+
+.apple-dialog__actions {
+  display: flex;
+  gap: 0.65rem;
+  width: 100%;
+
+  button {
+    flex: 1;
+    min-height: 42px;
   }
 
   @media (max-width: 420px) {

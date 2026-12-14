@@ -18,7 +18,7 @@ function camelToKebab(str) {
 function applyTheme(theme) {
   const root = document.documentElement;
   Object.entries(theme).forEach(([key, value]) => {
-    root.style.setProperty(`--color-${camelToKebab(key)}`, value);
+    root.style.setProperty(`--${camelToKebab(key)}`, value);
   });
 }
 
