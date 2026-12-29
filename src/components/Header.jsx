@@ -73,11 +73,9 @@ const Header = ({ title = "Indecision" }) => {
       : ["system", "dark", "light"];
     const nextIndex = (order.indexOf(themeMode) + 1) % order.length;
     const nextMode = order[nextIndex];
-    const nextResolved =
-      nextMode === "system" ? (isSystemDark ? "dark" : "light") : nextMode;
 
     const nudgeSeen = localStorage.getItem(LIGHT_NUDGE_KEY) === "1";
-    if (!nudgeSeen && (resolvedTheme === "dark" || nextResolved === "dark")) {
+    if (!nudgeSeen && resolvedTheme !== "dark" && nextMode === "dark") {
       setIsThemeModalOpen(true);
       return;
     }
