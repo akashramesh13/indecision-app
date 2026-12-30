@@ -39,7 +39,6 @@ export default class AddOption extends React.Component {
             name="option"
             placeholder="Add an option…"
             autoComplete="off"
-            autoFocus
             aria-invalid={error ? "true" : undefined}
             aria-describedby={error ? "add-option-error" : undefined}
             onChange={this.handleInputChange}

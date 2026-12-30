@@ -77,9 +77,9 @@ export default class IndecisionApp extends React.Component {
         <Header title="Indecision" />
         <main className="container">
           <header className="hero-header">
-            <h1 className="hero-header__title">Indecision</h1>
+            <h1 className="hero-header__title">Your choices</h1>
             <p className="hero-header__subtitle">
-              Put your life in the hands of a computer.
+              Add a few options and let chance decide.
             </p>
           </header>
           <section className="workspace" aria-label="Options">

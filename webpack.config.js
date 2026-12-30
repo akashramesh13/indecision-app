@@ -35,6 +35,13 @@ module.exports = {
     ],
   },
   plugins: [
+    {
+      apply(compiler) {
+        compiler.hooks.afterEmit.tap("CopyFonts", () => {
+          require("fs").cpSync(path.join(__dirname, "public/fonts"), path.join(compiler.outputPath, "fonts"), { recursive: true });
+        });
+      },
+    },
     new HtmlWebpackPlugin({
       template: path.join(__dirname, "public", "index.html"),
       favicon: path.join(__dirname, "public", "images", "favicon.svg"),

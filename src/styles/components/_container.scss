@@ -5,13 +5,13 @@
   padding: 3.25rem 1.5rem 5rem;
 
   @media (max-width: 640px) {
-    padding: 2.25rem 1.25rem 3.5rem;
+    padding: 1.5rem 1.25rem 2rem;
   }
 }
 
 .hero-header {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: clamp(16px, 4vh, 40px);
 }
 
 .hero-header__title {
@@ -38,7 +38,7 @@
 .workspace {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(12px, 2.5vh, 24px);
 }
 
 .action-bar {

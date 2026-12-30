@@ -26,14 +26,14 @@
   &:focus-within {
     border: 2px solid $primary;
     padding: 4px 5px 4px 17px;
-    box-shadow: 0 0 0 4px $selection;
+    box-shadow: 0 0 0 2px $selection;
   }
 
   &.is-invalid {
     border-color: $danger;
 
     &:focus-within {
-      box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.15);
+      box-shadow: 0 0 0 2px rgba(255, 59, 48, 0.15);
     }
   }
 }
